@@ -1,0 +1,219 @@
+<!DOCTYPE html>
+<html lang="en-IN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>My backend job watch</title>
+<meta name="claude:search" content="A private job board that collects remote and Bangalore or Hyderabad backend developer roles in Java and Python, refreshed every morning. Browse three sections, search by role, company or skill, filter by experience asked, source site and posting date, star jobs and mark the ones applied to. Teal header with marigold accents in the style of a job board.">
+<meta name="theme-color" content="#05545c">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;
+--bg:light-dark(#f4efe6,#0c2326);--card:light-dark(#fffdf8,#123236);--ink:light-dark(#10292c,#eaf2ef);--soft:light-dark(#55696b,#a6bcbb);
+--line:light-dark(#e2d9c8,#24474b);--teal:#077a83;--deep:#05545c;--gold:#f5a524;--goldsoft:light-dark(#fff1cf,#3c3112);--chip:light-dark(#e6f1ef,#183f43)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:72px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 "Plus Jakarta Sans",system-ui,sans-serif;overflow-x:clip}
+a{color:inherit}
+button,input,select{font:inherit;color:inherit}
+:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+.wrap{max-width:1240px;margin:0 auto;padding-inline:max(16px,4vw)}
+header{background:var(--deep);color:#f4efe6;position:relative;overflow:hidden}
+header .wrap{position:relative;padding-block:22px 34px}
+.sun{position:absolute;right:-60px;top:-80px;width:340px;height:340px;border-radius:50%;background:radial-gradient(circle at 40% 40%,#ffd27a,#f5a524 55%,transparent 56%);opacity:.9}
+.rungs{position:absolute;right:40px;bottom:-10px;width:220px;height:260px;opacity:.35}
+.brand{display:flex;align-items:center;gap:10px;font-weight:800;font-size:18px}
+.brand svg{width:30px;height:30px}
+.brand small{font-weight:600;font-size:13px;background:#ffffff22;padding:3px 10px;border-radius:99px}
+h1{font-size:clamp(32px,5vw,50px);line-height:1.05;margin:26px 0 8px;max-width:16ch;font-weight:800}
+.lede{max-width:60ch;margin:0;color:#cfe3e0}
+.stats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin:26px 0 0;max-width:820px}
+.stats div{background:#ffffff14;border-radius:14px;padding:12px 14px}
+.stats dt{font-size:13px;color:#cfe3e0}
+.stats dd{margin:0;font-size:clamp(22px,3vw,30px);font-weight:800}
+.stats .new dd{color:var(--gold)}
+@media(max-width:620px){.stats{grid-template-columns:repeat(2,minmax(0,1fr))}.sun{width:220px;height:220px}.rungs{display:none}}
+.tabs{display:flex;gap:8px;overflow-x:auto;padding:18px 0 4px;scrollbar-width:none}
+.tabs button{flex:none;border:1px solid var(--line);background:var(--card);border-radius:99px;padding:10px 16px;min-height:44px;font-weight:700;cursor:pointer}
+.tabs button[aria-selected=true]{background:var(--teal);border-color:var(--teal);color:#fff}
+.tabs .n{font-weight:600;opacity:.75;margin-left:4px}
+.bar{display:flex;flex-wrap:wrap;gap:10px;align-items:center;padding:12px 0}
+.bar input[type=search]{flex:1 1 260px;min-height:44px;font-size:16px;border:1px solid var(--line);background:var(--card);border-radius:12px;padding:0 14px}
+.bar select{min-height:44px;font-size:16px;border:1px solid var(--line);background:var(--card);border-radius:12px;padding:0 10px}
+.seg{display:flex;flex-wrap:wrap;gap:6px}
+.seg button{border:1px solid var(--line);background:var(--card);border-radius:10px;padding:8px 12px;min-height:40px;cursor:pointer;font-weight:600;font-size:14px}
+.seg button[aria-pressed=true]{background:var(--chip);border-color:var(--teal);color:var(--teal)}
+:root[data-theme=dark] .seg button[aria-pressed=true]{color:#8fd6d0}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]) .seg button[aria-pressed=true]{color:#8fd6d0}}
+.fl{display:flex;flex-wrap:wrap;gap:14px 22px;align-items:center;padding-bottom:6px}
+.fl span.l{font-size:13px;color:var(--soft);margin-right:6px}
+.tog{display:flex;align-items:center;gap:8px;font-size:14px;font-weight:600;cursor:pointer;min-height:40px}
+.tog input{width:20px;height:20px;accent-color:var(--teal)}
+.count{color:var(--soft);font-size:14px;margin:8px 0 12px}
+.list{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,340px),1fr));gap:14px;padding-bottom:40px}
+.job{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:16px;display:flex;flex-direction:column;gap:8px}
+.job.applied{opacity:.6}
+.top{display:flex;justify-content:space-between;gap:10px;align-items:flex-start}
+.co{font-size:14px;font-weight:700;color:var(--teal)}
+:root[data-theme=dark] .co{color:#8fd6d0}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]) .co{color:#8fd6d0}}
+.job h3{margin:2px 0 0;font-size:17px;line-height:1.3}
+.star{flex:none;width:44px;height:44px;border-radius:12px;border:1px solid var(--line);background:none;cursor:pointer;display:grid;place-items:center}
+.star svg{width:20px;height:20px;fill:none;stroke:var(--soft);stroke-width:2}
+.star[aria-pressed=true] svg{fill:var(--gold);stroke:var(--gold)}
+.meta{display:flex;flex-wrap:wrap;gap:6px}
+.meta span{font-size:13px;background:var(--chip);border-radius:8px;padding:3px 8px}
+.meta .exp{background:var(--goldsoft)}
+.badge{font-size:12px;font-weight:800;background:var(--gold);color:#3a2600;border-radius:6px;padding:2px 7px;margin-left:6px;vertical-align:2px}
+.tech{font-size:14px;color:var(--soft);margin:0}
+.foot{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-top:auto;padding-top:6px}
+.foot small{color:var(--soft);font-size:13px;flex:1 1 120px}
+.go{background:var(--teal);color:#fff;text-decoration:none;font-weight:700;border-radius:10px;padding:10px 14px;min-height:44px;display:inline-flex;align-items:center}
+.done{border:1px solid var(--line);background:none;border-radius:10px;padding:10px 12px;min-height:44px;cursor:pointer;font-weight:600;font-size:14px}
+.done[aria-pressed=true]{background:var(--chip);border-color:var(--teal)}
+.empty{background:var(--card);border:1px dashed var(--line);border-radius:16px;padding:28px;text-align:center;color:var(--soft)}
+.more{display:block;margin:0 auto 40px;border:1px solid var(--line);background:var(--card);border-radius:12px;padding:12px 20px;min-height:44px;font-weight:700;cursor:pointer}
+footer{background:var(--deep);color:#cfe3e0;font-size:14px}
+footer .wrap{padding-block:22px}
+footer p{margin:4px 0;max-width:80ch}
+@media(prefers-reduced-motion:no-preference){.job{transition:opacity .2s}}
+</style>
+</head>
+<body>
+<header>
+  <div class="sun" aria-hidden="true"></div>
+  <svg class="rungs" viewBox="0 0 220 260" aria-hidden="true"><g stroke="#f4efe6" stroke-width="8" stroke-linecap="round" fill="none"><path d="M40 260 110 0"/><path d="M110 260 180 0"/><path d="M58 200h62M74 140h62M90 80h62M104 28h60"/></g></svg>
+  <div class="wrap">
+    <div class="brand">
+      <svg viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" rx="8" fill="#077a83"/><circle cx="26" cy="6.5" r="3.6" fill="#f5a524"/><g stroke="#f4efe6" stroke-width="2.2" stroke-linecap="round" fill="none"><path d="M7 31 16 7"/><path d="M13 31 22 7"/><path d="M10.4 24.3h4.2M12.4 19h4.2M14.4 13.7h4.2"/></g></svg>
+      Job watch <small>Private · by Ladderly</small>
+    </div>
+    <h1>Backend roles for your next rung</h1>
+    <p class="lede">Java and Python backend jobs asking 2–4 years: remote for India, remote worldwide, and hybrid or office in Bangalore and Hyderabad. Refreshed every morning from Himalayas, Remote OK and Wellfound.</p>
+    <dl class="stats">
+      <div class="new"><dt>New today</dt><dd id="stNew">—</dd></div>
+      <div><dt>Live roles</dt><dd id="stAll">—</dd></div>
+      <div><dt>Applied</dt><dd id="stApplied">0</dd></div>
+      <div><dt id="stUpdL">Updated</dt><dd id="stUpd">—</dd></div>
+    </dl>
+  </div>
+</header>
+
+<main class="wrap" id="jobs">
+  <div class="tabs" role="tablist" aria-label="Sections">
+    <button role="tab" data-tab="remote_india" aria-selected="true">Remote · India<span class="n" id="n_remote_india">0</span></button>
+    <button role="tab" data-tab="remote_anywhere" aria-selected="false">Remote · worldwide<span class="n" id="n_remote_anywhere">0</span></button>
+    <button role="tab" data-tab="office_blr_hyd" aria-selected="false">Bangalore / Hyderabad<span class="n" id="n_office_blr_hyd">0</span></button>
+    <button role="tab" data-tab="saved" aria-selected="false">Saved<span class="n" id="n_saved">0</span></button>
+  </div>
+  <div class="bar">
+    <input id="q" type="search" placeholder="Search role, company or skill (Spring, Django, Cassandra…)" aria-label="Search role, company or skill" autocomplete="off">
+    <select id="sort" aria-label="Sort"><option value="new">Newest first</option><option value="posted">Recently posted</option><option value="co">Company A–Z</option></select>
+  </div>
+  <div class="fl">
+    <div><span class="l">Experience asked</span><div class="seg" id="fExp"><button data-v="" aria-pressed="true">Any</button><button data-v="2" aria-pressed="false">2 yrs</button><button data-v="3" aria-pressed="false">3 yrs</button><button data-v="4" aria-pressed="false">4 yrs</button><button data-v="na" aria-pressed="false">Not stated</button></div></div>
+    <div><span class="l">Posted</span><div class="seg" id="fDays"><button data-v="1" aria-pressed="false">24 h</button><button data-v="3" aria-pressed="false">3 days</button><button data-v="7" aria-pressed="false">Week</button><button data-v="0" aria-pressed="true">Any</button></div></div>
+    <div><span class="l">Site</span><div class="seg" id="fSite"><button data-v="" aria-pressed="true">All</button><button data-v="Himalayas" aria-pressed="false">Himalayas</button><button data-v="Wellfound" aria-pressed="false">Wellfound</button><button data-v="Remote OK" aria-pressed="false">Remote OK</button></div></div>
+    <label class="tog"><input type="checkbox" id="newOnly">New today only</label>
+    <label class="tog"><input type="checkbox" id="hideApplied">Hide applied</label>
+  </div>
+  <p class="count" id="count" aria-live="polite">Loading jobs…</p>
+  <div class="list" id="list"></div>
+  <button class="more" id="more" hidden>Show more</button>
+</main>
+
+<footer>
+  <div class="wrap">
+    <p>Every Apply button opens the original posting. Check the location rules and experience on the posting before you apply.</p>
+    <p>Saved and applied marks are kept in this browser only.</p>
+  </div>
+</footer>
+
+<script>
+{
+const $ = s => document.querySelector(s);
+const esc = v => String(v ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const store = {
+  get(k){ try { return JSON.parse(localStorage.getItem(k)) || {}; } catch { return {}; } },
+  set(k, v){ try { localStorage.setItem(k, JSON.stringify(v)); } catch {} }
+};
+const saved = store.get('jw_saved'), applied = store.get('jw_applied');
+const ui = Object.assign({tab:'remote_india', exp:'', days:'0', site:'', q:'', sort:'new', newOnly:false, hideApplied:false}, store.get('jw_ui'));
+let jobs = [], shown = 30;
+const pad = n => String(n).padStart(2,'0');
+const today = (() => { const d = new Date(); return `${d.getFullYear()}-${pad(d.getMonth()+1)}-${pad(d.getDate())}`; })();
+const daysAgo = iso => { const [y,m,d] = iso.split('-').map(Number); return Math.round((new Date(new Date().getFullYear(), new Date().getMonth(), new Date().getDate()) - new Date(y, m-1, d)) / 864e5); };
+const ago = iso => { const n = daysAgo(iso); return n <= 0 ? 'today' : n === 1 ? 'yesterday' : `${n} days ago`; };
+const starSvg = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="m12 3 2.8 5.7 6.2.9-4.5 4.4 1.1 6.2L12 17.3l-5.6 2.9 1.1-6.2L3 9.6l6.2-.9z"/></svg>';
+
+function pass(j){
+  if (ui.tab === 'saved' ? !saved[j.id] : j.section !== ui.tab) return false;
+  if (ui.exp === 'na' && j.years_min != null) return false;
+  if (ui.exp && ui.exp !== 'na' && j.years_min !== Number(ui.exp)) return false;
+  if (ui.site && j.site !== ui.site) return false;
+  if (ui.days !== '0' && daysAgo(j.posted) > Number(ui.days)) return false;
+  if (ui.newOnly && j.first_seen !== today) return false;
+  if (ui.hideApplied && applied[j.id]) return false;
+  if (ui.q){ const t = `${j.title} ${j.company} ${j.tech} ${j.location}`.toLowerCase(); if (!ui.q.toLowerCase().split(/\s+/).every(w => t.includes(w))) return false; }
+  return true;
+}
+function card(j){
+  const isNew = j.first_seen === today, s = !!saved[j.id], a = !!applied[j.id];
+  return `<article class="job${a ? ' applied' : ''}">
+    <div class="top"><div><div class="co">${esc(j.company)}</div><h3>${esc(j.title)}${isNew ? '<span class="badge">New</span>' : ''}</h3></div>
+    <button class="star" data-star="${esc(j.id)}" aria-pressed="${s}" aria-label="${s ? 'Remove from saved' : 'Save'}">${starSvg}</button></div>
+    <div class="meta"><span>${esc(j.location)}</span><span class="exp">${esc(j.experience === 'not stated' ? 'Experience not stated' : j.experience)}</span>${j.salary ? `<span>${esc(j.salary)}</span>` : ''}</div>
+    ${j.tech ? `<p class="tech">${esc(j.tech)}</p>` : ''}
+    <div class="foot"><small>${esc(j.site)} · posted ${esc(ago(j.posted))}</small>
+    <button class="done" data-applied="${esc(j.id)}" aria-pressed="${a}">${a ? 'Applied ✓' : 'Mark applied'}</button>
+    <a class="go" href="${esc(j.url)}" target="_blank" rel="noopener">Apply</a></div>
+  </article>`;
+}
+function render(){
+  store.set('jw_ui', ui);
+  for (const s of ['remote_india','remote_anywhere','office_blr_hyd']) $('#n_'+s).textContent = jobs.filter(j => j.section === s).length;
+  $('#n_saved').textContent = jobs.filter(j => saved[j.id]).length;
+  $('#stApplied').textContent = Object.keys(applied).length;
+  document.querySelectorAll('[role=tab]').forEach(b => b.setAttribute('aria-selected', b.dataset.tab === ui.tab));
+  const by = {new:(a,b) => b.first_seen.localeCompare(a.first_seen) || b.posted.localeCompare(a.posted), posted:(a,b) => b.posted.localeCompare(a.posted), co:(a,b) => a.company.localeCompare(b.company)}[ui.sort];
+  const rows = jobs.filter(pass).sort(by);
+  $('#count').textContent = rows.length === 1 ? '1 job' : `${rows.length} jobs`;
+  $('#list').innerHTML = rows.length ? rows.slice(0, shown).map(card).join('') :
+    `<div class="empty">${ui.tab === 'saved' ? 'Star a job to keep it here.' : 'No jobs match these filters. Try clearing one.'}</div>`;
+  $('#more').hidden = rows.length <= shown;
+}
+function seg(id, key){
+  const el = $(id);
+  el.querySelectorAll('button').forEach(b => b.setAttribute('aria-pressed', b.dataset.v === ui[key]));
+  el.addEventListener('click', e => { const b = e.target.closest('button'); if (!b) return; ui[key] = b.dataset.v; shown = 30;
+    el.querySelectorAll('button').forEach(x => x.setAttribute('aria-pressed', x === b)); render(); });
+}
+seg('#fExp','exp'); seg('#fDays','days'); seg('#fSite','site');
+$('#q').value = ui.q; $('#sort').value = ui.sort; $('#newOnly').checked = ui.newOnly; $('#hideApplied').checked = ui.hideApplied;
+$('#q').addEventListener('input', e => { ui.q = e.target.value.trim(); shown = 30; render(); });
+$('#sort').addEventListener('change', e => { ui.sort = e.target.value; render(); });
+$('#newOnly').addEventListener('change', e => { ui.newOnly = e.target.checked; render(); });
+$('#hideApplied').addEventListener('change', e => { ui.hideApplied = e.target.checked; render(); });
+$('.tabs').addEventListener('click', e => { const b = e.target.closest('[role=tab]'); if (!b) return; ui.tab = b.dataset.tab; shown = 30; render(); });
+$('#more').addEventListener('click', () => { shown += 30; render(); });
+$('#list').addEventListener('click', e => {
+  const st = e.target.closest('[data-star]'), ap = e.target.closest('[data-applied]');
+  if (st){ const id = st.dataset.star; saved[id] ? delete saved[id] : (saved[id] = today); store.set('jw_saved', saved); render(); }
+  if (ap){ const id = ap.dataset.applied; applied[id] ? delete applied[id] : (applied[id] = today); store.set('jw_applied', applied); render(); }
+});
+fetch('data/jobs.json', {cache:'no-store'}).then(r => r.json()).then(d => {
+  jobs = Array.isArray(d.jobs) ? d.jobs : [];
+  $('#stAll').textContent = jobs.length;
+  $('#stNew').textContent = jobs.filter(j => j.first_seen === today).length;
+  const [dd, tt] = String(d.updated || '').split(' ');
+  $('#stUpd').textContent = dd ? (dd === today ? (tt || 'Today') : ago(dd)) : '—';
+  $('#stUpdL').textContent = dd === today ? 'Updated today' : 'Updated';
+  render();
+}).catch(() => { $('#count').textContent = 'Could not load the job list. Try reloading the page.'; });
+}
+</script>
+</body>
+</html>
