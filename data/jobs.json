@@ -1,7 +1,22 @@
 {
-  "updated": "2026-12-21 11:43",
+  "updated": "2026-12-22 11:36",
   "filters": "Java/Python backend, 2\u20134 years asked",
   "jobs": [
+    {
+      "id": "gh-gitlab-8987961002",
+      "section": "office_blr_hyd",
+      "site": "Company careers",
+      "company": "GitLab",
+      "title": "Senior Software Engineer - AI Engineering: Agent Foundations",
+      "location": "Office/hybrid, Bangalore, India, India",
+      "experience": "not stated",
+      "years_min": null,
+      "tech": "Python",
+      "salary": "",
+      "posted": "2026-12-21",
+      "first_seen": "2026-12-22",
+      "url": "https://job-boards.greenhouse.io/gitlab/jobs/8987961002"
+    },
     {
       "id": "wellfound-5376610",
       "section": "office_blr_hyd",
@@ -573,6 +588,21 @@
       "url": "https://wellfound.com/jobs/5137627-agentic-ai-backend-engineer"
     },
     {
+      "id": "wellfound-4844774",
+      "section": "remote_india",
+      "site": "Wellfound",
+      "company": "Sardine",
+      "title": "Software Engineer - Backend",
+      "location": "Remote, India",
+      "experience": "not stated",
+      "years_min": null,
+      "tech": "",
+      "salary": "\u20b930L \u2013 \u20b950L",
+      "posted": "2026-11-24",
+      "first_seen": "2026-12-14",
+      "url": "https://wellfound.com/jobs/4844774-software-engineer-backend"
+    },
+    {
       "id": "https://himalayas.app/companies/aviso-ai/jobs/implementation-engineer-python-6244376074",
       "section": "remote_india",
       "site": "Himalayas",
@@ -586,21 +616,6 @@
       "posted": "2026-11-22",
       "first_seen": "2026-12-14",
       "url": "https://himalayas.app/companies/aviso-ai/jobs/implementation-engineer-python-6244376074"
-    },
-    {
-      "id": "wellfound-4799689",
-      "section": "office_blr_hyd",
-      "site": "Wellfound",
-      "company": "Ditto Insurance",
-      "title": "Backend Developer",
-      "location": "Office/hybrid, Bengaluru",
-      "experience": "2+ years",
-      "years_min": 2,
-      "tech": "",
-      "salary": "",
-      "posted": "2026-11-21",
-      "first_seen": "2026-12-14",
-      "url": "https://wellfound.com/jobs/4799689-backend-developer"
     }
   ]
 }
