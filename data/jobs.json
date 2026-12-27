@@ -1,7 +1,22 @@
 {
-  "updated": "2026-12-26 22:27",
+  "updated": "2026-12-27 17:28",
   "filters": "Java/Python backend, 2\u20134 years asked",
   "jobs": [
+    {
+      "id": "wellfound-5389040",
+      "section": "remote_india",
+      "site": "Wellfound",
+      "company": "Protocol Nine",
+      "title": "Backend engineer",
+      "location": "Remote or office, Pune",
+      "experience": "4+ years",
+      "years_min": 4,
+      "tech": "",
+      "salary": "\u20b95L \u2013 \u20b930L",
+      "posted": "2026-12-23",
+      "first_seen": "2026-12-27",
+      "url": "https://wellfound.com/jobs/5389040-backend-engineer"
+    },
     {
       "id": "jobicy-171832",
       "section": "remote_india",
@@ -43,7 +58,7 @@
       "years_min": 3,
       "tech": "Java, Kafka",
       "salary": "",
-      "posted": "2026-12-22",
+      "posted": "2026-12-23",
       "first_seen": "2026-12-23",
       "url": "https://himalayas.app/companies/refold-ai/jobs/senior-backend-engineer-620474908"
     },
@@ -631,21 +646,6 @@
       "posted": "2026-11-28",
       "first_seen": "2026-12-14",
       "url": "https://himalayas.app/companies/accurant-international/jobs/senior-software-engineer"
-    },
-    {
-      "id": "wellfound-5138093",
-      "section": "office_blr_hyd",
-      "site": "Wellfound",
-      "company": "Procedure Tech",
-      "title": "Senior Java / Golang Engineer",
-      "location": "Office/hybrid, Bengaluru",
-      "experience": "3+ years",
-      "years_min": 3,
-      "tech": "",
-      "salary": "",
-      "posted": "2026-11-26",
-      "first_seen": "2026-12-14",
-      "url": "https://wellfound.com/jobs/5138093-senior-java-golang-engineer"
     }
   ]
 }
