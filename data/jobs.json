@@ -1,7 +1,67 @@
 {
-  "updated": "2026-12-28 12:00",
+  "updated": "2026-12-30 11:47",
   "filters": "Java/Python backend, 2\u20134 years asked",
   "jobs": [
+    {
+      "id": "wellfound-5434475",
+      "section": "remote_india",
+      "site": "Wellfound",
+      "company": "ShopNavi",
+      "title": "Backend Developer",
+      "location": "Remote, India",
+      "experience": "3+ years",
+      "years_min": 3,
+      "tech": "",
+      "salary": "\u20b914.4L \u2013 \u20b914.4L \u2022 No equity",
+      "posted": "2026-12-28",
+      "first_seen": "2026-12-30",
+      "url": "https://wellfound.com/jobs/5434475-frontend-developer-clone"
+    },
+    {
+      "id": "wellfound-5434511",
+      "section": "remote_india",
+      "site": "Wellfound",
+      "company": "ShopNavi",
+      "title": "Java Developer",
+      "location": "Remote, India",
+      "experience": "3+ years",
+      "years_min": 3,
+      "tech": "",
+      "salary": "\u20b914.4L \u2013 \u20b914.4L \u2022 No equity",
+      "posted": "2026-12-28",
+      "first_seen": "2026-12-30",
+      "url": "https://wellfound.com/jobs/5434511-react-native-developer-clone"
+    },
+    {
+      "id": "wellfound-5434515",
+      "section": "remote_india",
+      "site": "Wellfound",
+      "company": "ShopNavi",
+      "title": "Python Developer",
+      "location": "Remote, India",
+      "experience": "3+ years",
+      "years_min": 3,
+      "tech": "",
+      "salary": "\u20b914.4L \u2013 \u20b914.4L \u2022 No equity",
+      "posted": "2026-12-28",
+      "first_seen": "2026-12-30",
+      "url": "https://wellfound.com/jobs/5434515-java-developer-clone"
+    },
+    {
+      "id": "wellfound-5431888",
+      "section": "office_blr_hyd",
+      "site": "Wellfound",
+      "company": "Enview Technologies",
+      "title": "AI Engineer / Software Engineer",
+      "location": "Office/hybrid, Bengaluru",
+      "experience": "2+ years",
+      "years_min": 2,
+      "tech": "",
+      "salary": "\u20b98L \u2013 \u20b916L",
+      "posted": "2026-12-27",
+      "first_seen": "2026-12-30",
+      "url": "https://wellfound.com/jobs/5431888-ai-engineer-software-engineer"
+    },
     {
       "id": "wellfound-5389040",
       "section": "remote_india",
@@ -16,36 +76,6 @@
       "posted": "2026-12-23",
       "first_seen": "2026-12-27",
       "url": "https://wellfound.com/jobs/5389040-backend-engineer"
-    },
-    {
-      "id": "jobicy-171832",
-      "section": "remote_india",
-      "site": "Jobicy",
-      "company": "Canonical",
-      "title": "Linux Software Engineer - Ubuntu for Next-Gen Silicon (multiple roles and seniority levels)",
-      "location": "Remote, APAC,  EMEA,  LATAM,  Canada,  USA",
-      "experience": "not stated",
-      "years_min": null,
-      "tech": "Python",
-      "salary": "",
-      "posted": "2026-12-26",
-      "first_seen": "2026-12-26",
-      "url": "https://jobicy.com/jobs/171832-linux-software-engineer-ubuntu-for-next-gen-silicon-multiple-roles-and-seniority-levels-2"
-    },
-    {
-      "id": "https://himalayas.app/companies/sun-king/jobs/sde-iii-backend",
-      "section": "remote_india",
-      "site": "Himalayas",
-      "company": "Sun King",
-      "title": "SDE III - Backend",
-      "location": "India",
-      "experience": "not stated",
-      "years_min": null,
-      "tech": "Kafka, Java, Spring Boot, Python, AWS",
-      "salary": "",
-      "posted": "2026-12-25",
-      "first_seen": "2026-12-26",
-      "url": "https://himalayas.app/companies/sun-king/jobs/sde-iii-backend"
     },
     {
       "id": "https://himalayas.app/companies/refold-ai/jobs/senior-backend-engineer-620474908",
@@ -63,21 +93,6 @@
       "url": "https://himalayas.app/companies/refold-ai/jobs/senior-backend-engineer-620474908"
     },
     {
-      "id": "https://himalayas.app/companies/gitlab-com/jobs/senior-software-engineer-ai-engineering-agent-foundations",
-      "section": "remote_india",
-      "site": "Himalayas",
-      "company": "GitLab",
-      "title": "Senior Software Engineer - AI Engineering: Agent Foundations",
-      "location": "India",
-      "experience": "not stated",
-      "years_min": null,
-      "tech": "Python",
-      "salary": "",
-      "posted": "2026-12-22",
-      "first_seen": "2026-12-23",
-      "url": "https://himalayas.app/companies/gitlab-com/jobs/senior-software-engineer-ai-engineering-agent-foundations"
-    },
-    {
       "id": "wellfound-5377282",
       "section": "remote_india",
       "site": "Wellfound",
@@ -91,21 +106,6 @@
       "posted": "2026-12-22",
       "first_seen": "2026-12-23",
       "url": "https://wellfound.com/jobs/5377282-python-ai-engineer-llm-apps-clone"
-    },
-    {
-      "id": "wellfound-2785138",
-      "section": "office_blr_hyd",
-      "site": "Wellfound",
-      "company": "Sosuv Consulting",
-      "title": "Python Developer",
-      "location": "Office/hybrid, Bangalore Urban",
-      "experience": "2+ years",
-      "years_min": 2,
-      "tech": "",
-      "salary": "\u20b910L \u2013 \u20b915L \u2022 No equity",
-      "posted": "2026-12-14",
-      "first_seen": "2026-12-23",
-      "url": "https://wellfound.com/jobs/2785138-python-developer"
     },
     {
       "id": "wellfound-5376610",
@@ -331,6 +331,21 @@
       "posted": "2026-12-02",
       "first_seen": "2026-12-15",
       "url": "https://himalayas.app/companies/miratech/jobs/software-engineer-java-c"
+    },
+    {
+      "id": "https://himalayas.app/companies/yipitdata/jobs/backend-engineer",
+      "section": "remote_india",
+      "site": "Himalayas",
+      "company": "YipitData",
+      "title": "Backend Engineer",
+      "location": "India",
+      "experience": "4+ years",
+      "years_min": 4,
+      "tech": "Python, Java, Kafka, Cassandra, AWS, GCP, Azure",
+      "salary": "",
+      "posted": "2026-12-29",
+      "first_seen": "2026-12-14",
+      "url": "https://himalayas.app/companies/yipitdata/jobs/backend-engineer"
     },
     {
       "id": "https://himalayas.app/companies/photon-interactive-uk-limited/jobs/java-api-developer-offshore",
@@ -616,51 +631,6 @@
       "posted": "2026-11-30",
       "first_seen": "2026-12-14",
       "url": "https://wellfound.com/jobs/5149745-python-backend-developer"
-    },
-    {
-      "id": "https://himalayas.app/companies/innovationteam/jobs/sr-java-microservices-developer",
-      "section": "remote_india",
-      "site": "Himalayas",
-      "company": "InnovationTeam",
-      "title": "Sr Java Microservices Developer",
-      "location": "India",
-      "experience": "not stated",
-      "years_min": null,
-      "tech": "Java, Spring Boot, PostgreSQL, Spring",
-      "salary": "",
-      "posted": "2026-11-28",
-      "first_seen": "2026-12-14",
-      "url": "https://himalayas.app/companies/innovationteam/jobs/sr-java-microservices-developer"
-    },
-    {
-      "id": "https://himalayas.app/companies/infohedron-consulting/jobs/java-developer",
-      "section": "remote_india",
-      "site": "Himalayas",
-      "company": "Infohedron Consulting",
-      "title": "Java Developer",
-      "location": "India",
-      "experience": "2\u20134 years",
-      "years_min": 2,
-      "tech": "Java, Spring",
-      "salary": "",
-      "posted": "2026-11-28",
-      "first_seen": "2026-12-14",
-      "url": "https://himalayas.app/companies/infohedron-consulting/jobs/java-developer"
-    },
-    {
-      "id": "https://himalayas.app/companies/accurant-international/jobs/senior-software-engineer",
-      "section": "remote_india",
-      "site": "Himalayas",
-      "company": "Accurant International",
-      "title": "Senior Software Engineer",
-      "location": "India",
-      "experience": "4+ years",
-      "years_min": 4,
-      "tech": "Java, Python, Azure, Kafka",
-      "salary": "",
-      "posted": "2026-11-28",
-      "first_seen": "2026-12-14",
-      "url": "https://himalayas.app/companies/accurant-international/jobs/senior-software-engineer"
     }
   ]
 }
